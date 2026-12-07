@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0A1F14;
+  --bg-deep: #06150D;
+  --surface: #122B1C;
+  --surface-2: #1A3A27;
+  --lime: #B6F34A;
+  --lime-dark: #8CC52E;
+  --cream: #FFF7E8;
+  --cream-dim: rgba(255, 247, 232, 0.72);
+  --cream-faint: rgba(255, 247, 232, 0.52);
+  --line: rgba(182, 243, 74, 0.22);
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1F14;
+    --cream: #FFF7E8;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.font-display {
+  font-family: "Archivo", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+::selection { background: var(--lime); color: #0A1F14; }
+a { color: inherit; }
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(182, 243, 74, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 243, 74, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+.block-pattern {
+  background-image: repeating-linear-gradient(90deg, rgba(182,243,74,.18) 0 10px, transparent 10px 18px);
+}
