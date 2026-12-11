@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Archivo:ital,wght@0,400;0,700;0,900;1,900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ink:#050505;
+  --paper:#f4f1ea;
+  --blue:#2b4bff;
+  --gold:#ffc400;
+  --red:#ff2e2e;
+  --mint:#a8e6c5;
+  --pink:#ffd7e6;
+  --terra:#c96f3f;
+  --green:#163f2e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.display{font-family:'Archivo Black','Archivo',system-ui,sans-serif;letter-spacing:-.04em;line-height:.86}
+a,button{cursor:pointer}
+::selection{background:var(--gold);color:#000}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.marquee-track{animation:marquee 18s linear infinite}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.spin-slow{animation:spinSlow 14s linear infinite}
+.blink{animation:blink 1s steps(2) infinite}
+.hero-outline{-webkit-text-stroke:2px #fff;color:transparent}
+@media(max-width:640px){.hero-outline{-webkit-text-stroke:1.2px #fff}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+input,select,textarea{outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(43,75,255,.25)}
+.range-input{accent-color:var(--gold)}
