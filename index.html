@@ -25,9 +25,8 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;background:#0e0e0e;color:#111;overflow-x:hidden}
-::selection{background:#d6ff3f;color:#000}
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:0}
-img{display:block;width:100%;height:100%;object-fit:cover}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#e8e8e8}
 #loader{position:fixed;inset:0;background:#0e0e0e;color:#fff;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
 #loader.done{opacity:0;visibility:hidden}
 #loader h1{font-family:Bebas Neue,sans-serif;font-size:64px;letter-spacing:3px}
@@ -75,36 +74,23 @@ h2.big em{font-family:'Instrument Serif',serif;font-weight:400}
 #previewCard h3{font-size:38px;line-height:.95}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}@media(max-width:860px){.steps{grid-template-columns:1fr}}
 .step{border-top:1px solid #ddd;padding:18px 0}.step b{font-size:52px}.step h4{font-size:19px;margin:10px 0 6px}.step p{color:#666;font-size:14px;line-height:1.6}
-
-/* ===== FIXED PRICING BOXES — no empty space, all wording visible ===== */
+/* PRICING - white boxes, BLACK wording, VISIBLE buttons */
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:start}
 @media(max-width:860px){.price-grid{grid-template-columns:1fr}}
-.price{background:#fff;border:2px solid #e8e2d6;border-radius:24px;padding:22px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;height:auto;min-height:0;overflow:visible;transform:none}
-.price.dark-card{background:#fff;color:#111;border-color:#111;transform:none;box-shadow:0 0 0 3px #d6ff3f inset, 0 10px 30px rgba(0,0,0,.12)}
-.price h3{font-size:16px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin:0}
-.price .amt{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1;margin:4px 0 2px}
-.price .amt small{font-size:15px;font-weight:700}
-.price .desc{font-size:14px;line-height:1.5;color:#555;margin:0}
-.price.dark-card .desc{color:#111 !important}
+.price{background:#fff;border:2px solid #e8e2d6;border-radius:24px;padding:22px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;height:auto;min-height:0;overflow:visible;color:#111}
+.price h3{font-size:16px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin:0;color:#000}
+.price .amt{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1;margin:4px 0 2px;color:#000}
+.price .amt small{font-size:15px;font-weight:700;color:#111}
+.price .desc{font-size:14px;line-height:1.5;color:#111;margin:0}
 .price ul{list-style:none;margin:8px 0 0;padding:0;line-height:1.7;font-size:14px}
-.price ul li{padding-left:22px;position:relative;margin-bottom:4px;color:#222}
-.price.dark-card ul li{color:#111 !important}
+.price ul li{padding-left:22px;position:relative;margin-bottom:4px;color:#111}
 .price ul li:before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:#16a34a}
-.price .btn{width:100%;margin-top:12px;position:static;flex-shrink:0}
-
-/* ALL pricing / maintenance box wording = BLACK like white boxes */
-.price{color:#111 !important}
-.price h3{color:#000 !important}
-.price .amt{color:#000 !important}
-.price .amt small{color:#111 !important}
-.price .desc{color:#111 !important}
-.price ul li{color:#111 !important}
-.price ul li:before{color:#16a34a !important}
-
+.price .btn{color:#fff !important;background:#111 !important;border:2px solid #111 !important;padding:14px 18px !important;font-size:15px !important;font-weight:900 !important;width:100%;margin-top:12px}
+.price .btn-lime{color:#000 !important;background:#d6ff3f !important;border:2px solid #111 !important;padding:14px 18px !important;font-size:15px !important;font-weight:900 !important;width:100%;margin-top:12px}
+.price.dark-card{background:#fff;color:#111;border-color:#111;box-shadow:0 0 0 3px #d6ff3f inset, 0 10px 30px rgba(0,0,0,.12)}
 .badge{position:absolute;top:-11px;right:16px;background:#d6ff3f;color:#000;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:900;z-index:2}
 .maint-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
 @media(max-width:860px){.maint-grid{grid-template-columns:1fr}}
-
 .preview{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;background:#111;color:#fff;border-radius:28px;padding:28px;border:3px solid #d6ff3f}
 @media(max-width:860px){.preview{grid-template-columns:1fr}}
 .preview form{background:#fff;color:#111;border-radius:20px;padding:20px}
@@ -126,38 +112,28 @@ footer{padding:28px 20px;text-align:center;color:#888;font-size:13px;background:
 @media(max-width:700px){.seat-grid{grid-template-columns:repeat(6,1fr)}}
 .input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px;font-family:inherit}
 .scroll-hint{position:fixed;bottom:18px;right:18px;z-index:90;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font-size:12px;font-weight:800;display:none}
-
-/* BUTTONS - must stay visible, override black-wording rule */
-.price .btn{color:#fff !important;background:#111 !important;border:2px solid #111 !important;padding:14px 18px !important;font-size:15px !important;font-weight:900 !important;letter-spacing:.01em}
-.price .btn-lime{color:#000 !important;background:#d6ff3f !important;border:2px solid #111 !important;padding:14px 18px !important;font-size:15px !important;font-weight:900 !important}
-.price .btn:active,.price .btn-lime:active{transform:scale(.98)}
-
 </style></head><body>
-<div id="loader" class="done"><h1>BLOCK BY BLOCK</h1><div>Building your preview…</div><div id="bar"><i id="barFill" style="width: 100%;"></i></div></div>
-<div id="scrollHint" class="scroll-hint" style="display: none;">↓ Scroll — this is a full page</div>
-
-<div id="agency-view" style="display: block;">
+<div id="loader"><h1>BLOCK BY BLOCK</h1><div>Building your preview…</div><div id="bar"><i id="barFill" style="width: 100%;"></i></div></div>
+<div id="scrollHint" class="scroll-hint">↓ Scroll — this is a full page</div>
+<div id="agency-view">
 <header><div><b>Block by Block AI Studio</b><small>Good businesses deserve great websites</small></div><nav><a href="#concepts">Concept Sites</a><a href="#pricing">Pricing</a><a href="#preview">Free Preview</a></nav><button class="pill pill-lime" onclick="goPreview('')">Get My Free Preview →</button></header>
 <section class="hero">
 <div class="hero-top"><span>● Full Pages — Scroll Them</span><span>New York • Block by Block</span><span>Free preview first</span></div>
 <h1>WE MAKE<br>WEBSITES<br><span class="outline">PEOPLE</span> <em>actually</em><br>STOP FOR.</h1>
 <div class="hero-sub"><p><b>Same 4 concepts. Fully rebuilt.</b> Now each one is a full page you can scroll down — hero, services, gallery, reviews, booking, footer. <b style="color:#fff">You judge.</b></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill pill-lime" onclick="goPreview('')">Get My Free Preview →</button><button class="pill" onclick="document.getElementById('concepts').scrollIntoView({behavior:'smooth'})">See Concepts ↓</button></div></div>
-<div class="hero-media"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&amp;q=80"><div class="overlay"><div><div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8">Featured — Fade Factory, Brooklyn</div><div style="font-size:22px;font-weight:800;margin-top:6px">Sharp fades. Easy booking. Built to convert.</div></div><div class="badge-rotate">● FULL<br>PAGES<br>SCROLL ↓</div></div></div>
+<div class="hero-media"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Barber giving a fade at Fade Factory"><div class="overlay"><div><div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8">Featured — Fade Factory, Brooklyn</div><div style="font-size:22px;font-weight:800;margin-top:6px">Sharp fades. Easy booking. Built to convert.</div></div><div class="badge-rotate">● FULL<br>PAGES<br>SCROLL ↓</div></div></div>
 <div class="marquee"><div class="marquee-track"><span>FADE FACTORY ✦ CASA VERDE ✦ STARLIGHT CINEMA ✦ PAWS &amp; CO. ✦ FULL PAGES ✦ SCROLL DOWN ✦&nbsp;</span><span>FADE FACTORY ✦ CASA VERDE ✦ STARLIGHT CINEMA ✦ PAWS &amp; CO. ✦ FULL PAGES ✦ SCROLL DOWN ✦&nbsp;</span></div></div>
 </section>
-
 <section class="light" id="concepts"><div class="wrap">
 <span class="section-label lime">★ Concept Sites — Same 4, Fully Rebuilt</span>
 <h2 class="big">Full pages.<br><em>Scroll all the way.</em></h2>
 <p style="max-width:680px;color:#666;line-height:1.6">Each Visit Site opens a <b>full scrollable page</b> — not a card. Hero → services/menu → gallery → reviews → booking → footer. Hit <b>← Back to Agency</b> to come back.</p>
 <div class="concept-grid">
-<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&amp;q=80"><span>01 • BARBERSHOP • FULL PAGE</span></div><div class="body"><h3>Fade Factory</h3><p>6 services, before/after slider, barbers, reviews, booking form. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('fade')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Fade Factory style')">Get This Style</button></div></div></div>
-<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&amp;q=80"><span>02 • RESTAURANT • FULL PAGE</span></div><div class="body"><h3>Casa Verde</h3><p>Full menu, mood filter, story, signature dishes, reviews, reservation. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('casa')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Casa Verde style')">Get This Style</button></div></div></div>
-<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&amp;q=80"><span>03 • CINEMA • FULL PAGE</span></div><div class="body"><h3>Starlight Cinema</h3><p>Now showing, showtimes, concessions, seat map, reviews. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('star')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Starlight Cinema style')">Get This Style</button></div></div></div>
-<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&amp;q=80"><span>04 • GROOMING • FULL PAGE</span></div><div class="body"><h3>Paws &amp; Co. Grooming</h3><p>Services, size slider, grooming steps, gallery, reviews, booking. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('paws')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Paws &amp; Co. style')">Get This Style</button></div></div></div>
-</div>
-</div></section>
-
+<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Fade Factory barbershop"><span>01 • BARBERSHOP • FULL PAGE</span></div><div class="body"><h3>Fade Factory</h3><p>6 services, before/after slider, barbers, reviews, booking form. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('fade')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Fade Factory style')">Get This Style</button></div></div></div>
+<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Tacos at Casa Verde"><span>02 • RESTAURANT • FULL PAGE</span></div><div class="body"><h3>Casa Verde</h3><p>Full menu, mood filter, story, signature dishes, reviews, reservation. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('casa')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Casa Verde style')">Get This Style</button></div></div></div>
+<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cinema seats at Starlight Cinema"><span>03 • CINEMA • FULL PAGE</span></div><div class="body"><h3>Starlight Cinema</h3><p>Now showing, showtimes, concessions, seat map, reviews. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('star')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Starlight Cinema style')">Get This Style</button></div></div></div>
+<div class="concept-card"><div class="img"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Dog at Paws and Co Grooming"><span>04 • GROOMING • FULL PAGE</span></div><div class="body"><h3>Paws &amp; Co. Grooming</h3><p>Services, size slider, grooming steps, gallery, reviews, booking. Scroll it.</p><div class="row"><button class="btn" onclick="openConcept('paws')">Visit Full Site →</button><button class="btn btn-ghost" onclick="goPreview('Paws &amp; Co. style')">Get This Style</button></div></div></div>
+</div></div></section>
 <section class="dark" id="lab"><div class="wrap"><div class="kicker" style="color:#d6ff3f">Studio Lab • Try it</div><h2 class="big">Build your vibe<br><em>in 10 seconds.</em></h2><div class="lab">
 <div><label>1. Your business</label><div class="opts" id="bizOpts"><button class="opt active" onclick="setBiz(this,'Barbershop')">Barbershop</button><button class="opt" onclick="setBiz(this,'Restaurant')">Restaurant</button><button class="opt" onclick="setBiz(this,'Grooming')">Grooming</button><button class="opt" onclick="setBiz(this,'Cinema')">Cinema</button></div>
 <label>2. Vibe</label><div class="opts" id="vibeOpts"><button class="opt active" onclick="setVibe(this,'Bold')">Bold</button><button class="opt" onclick="setVibe(this,'Minimal')">Minimal</button><button class="opt" onclick="setVibe(this,'Luxury')">Luxury</button></div>
@@ -165,72 +141,22 @@ footer{padding:28px 20px;text-align:center;color:#888;font-size:13px;background:
 <p style="color:#aaa;line-height:1.6;margin-top:18px;font-size:14px">Pick the feeling, we design around it.</p><button class="pill pill-lime" style="margin-top:14px" onclick="goPreview(labSummary())">Use This Vibe For My Free Preview →</button></div>
 <div id="previewCard" style="background:#0e0e0e"><div class="inner"><div id="labKicker" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.8">Barbershop • Bold</div><h3 id="labTitle">Fade-worthy.<br>Bookable in seconds.</h3><p id="labDesc" style="opacity:.85;margin-top:8px;line-height:1.5">Big type, fast booking, no friction.</p></div></div>
 </div></div></section>
-
 <section class="light"><div class="wrap"><div class="kicker">How it works</div><h2 class="big">Three steps.<br><em>You stay in control.</em></h2><div class="steps"><div class="step"><b>01</b><h4>Tell us what you need</h4><p>2-minute Free Preview form below.</p></div><div class="step"><b>02</b><h4>We design your homepage</h4><p>A real homepage for YOUR business. You judge it.</p></div><div class="step"><b>03</b><h4>You approve, we launch</h4><p>Love it? We finish and launch. Don't love it? You owe nothing.</p></div></div></div></section>
-
-<!-- ===== PRICING — FIXED BOXES ===== -->
 <section class="dark" id="pricing"><div class="wrap">
 <span class="section-label lime">★ Pricing — Fixed</span>
 <h2 class="big">Simple. <em>No surprises.</em></h2>
 <p style="color:#aaa;max-width:560px;line-height:1.6">Every package starts with a free preview. No plan is pre-selected.</p>
-
 <div class="price-grid">
-<!-- ESSENTIAL — was showing only "Clean, fast one-page presence." -->
-<div class="price">
-<h3>Essential</h3>
-<div class="amt">$149</div>
-<p class="desc">Clean, fast one-page presence.</p>
-<ul>
-<li>1-page custom homepage</li>
-<li>Mobile-first design</li>
-<li>Contact, hours, directions</li>
-<li>Free preview first</li>
-<li>Launch in days</li>
-</ul>
-<button class="btn" onclick="goPreview('Essential — $149')">Get a Free Preview</button>
+<div class="price"><h3>Essential</h3><div class="amt">$149</div><p class="desc">Clean, fast one-page presence.</p><ul><li>1-page custom homepage</li><li>Mobile-first design</li><li>Contact, hours, directions</li><li>Free preview first</li><li>Launch in days</li></ul><button class="btn" onclick="goPreview('Essential — $149')">Get a Free Preview</button></div>
+<div class="price dark-card"><span class="badge">MOST POPULAR</span><h3>Growth</h3><div class="amt">$299</div><p class="desc">More pages, more bookings.</p><ul><li>Up to 5 pages</li><li>Booking / menu / gallery</li><li>Google Maps + reviews</li><li>Free preview first</li><li>Priority build</li></ul><button class="btn btn-lime" onclick="goPreview('Growth — $299')">Get a Free Preview</button></div>
+<div class="price"><h3>Premium</h3><div class="amt">Starts at $499 <small>• $499–$799</small></div><p class="desc">Full custom build.</p><ul><li>Full custom website</li><li>Advanced booking / shop</li><li>Custom animation + branding</li><li>Free preview first</li><li>50% deposit after quote</li></ul><button class="btn" onclick="goPreview('Premium — Starts at $499 ($499–$799, 50% deposit after quote)')">Get a Free Preview</button></div>
 </div>
-
-<!-- GROWTH — was showing empty box -->
-<div class="price dark-card">
-<span class="badge">MOST POPULAR</span>
-<h3>Growth</h3>
-<div class="amt">$299</div>
-<p class="desc">More pages, more bookings.</p>
-<ul>
-<li>Up to 5 pages</li>
-<li>Booking / menu / gallery</li>
-<li>Google Maps + reviews</li>
-<li>Free preview first</li>
-<li>Priority build</li>
-</ul>
-<button class="btn btn-lime" onclick="goPreview('Growth — $299')">Get a Free Preview</button>
-</div>
-
-<!-- PREMIUM — was showing only "Full custom build." -->
-<div class="price">
-<h3>Premium</h3>
-<div class="amt">Starts at $499 <small>• $499–$799</small></div>
-<p class="desc">Full custom build.</p>
-<ul>
-<li>Full custom website</li>
-<li>Advanced booking / shop</li>
-<li>Custom animation + branding</li>
-<li>Free preview first</li>
-<li>50% deposit after quote</li>
-</ul>
-<button class="btn" onclick="goPreview('Premium — Starts at $499 ($499–$799, 50% deposit after quote)')">Get a Free Preview</button>
-</div>
-</div>
-
 <p style="color:#888;font-size:13px;margin-top:12px">Premium: $499–$799 depending on scope. Final quote before any deposit. 50% deposit after you approve the quote.</p>
-
 <div id="maintenance" style="margin-top:32px"><span class="section-label lime">★ Maintenance — Fixed</span><h2 class="big" style="font-size:36px;margin-top:12px">Keep it fresh.</h2>
 <div class="maint-grid">
 <div class="price"><h3>Maintenance — Basic</h3><div class="amt">$25<small>/mo</small></div><p class="desc">Simple care to keep your site live.</p><ul><li>Updates + small changes</li><li>Security + uptime checks</li><li>Monthly check-in</li></ul><button class="btn" onclick="goPreview('Maintenance — Basic $25/mo')">Get a Free Preview</button></div>
 <div class="price dark-card"><span class="badge">MOST POPULAR</span><h3>Maintenance — Extended</h3><div class="amt">$59<small>/mo</small></div><p class="desc">Full care, priority edits, fresh content.</p><ul><li>Everything in Basic</li><li>Priority edits + new sections</li><li>New photos / promos monthly</li><li>Faster turnaround</li></ul><button class="btn btn-lime" onclick="goPreview('Maintenance — Extended $59/mo')">Get a Free Preview</button></div>
-</div></div>
-</div></section>
-
+</div></div></div></section>
 <section class="light" id="preview"><div class="wrap">
 <span class="section-label lime">★ Free Preview — Still Here</span>
 <h2 class="big" style="margin-bottom:18px">Get your <em>free preview.</em></h2>
@@ -239,85 +165,94 @@ footer{padding:28px 20px;text-align:center;color:#888;font-size:13px;background:
 </div></section>
 <footer><b style="color:#fff">Block by Block AI Studio</b> — Good businesses deserve great websites.<br>Built block by block in New York • amf144@yahoo.com • Free preview first, always.</footer>
 </div>
-
-<!-- ================= FADE FACTORY - FULL PAGE ================= -->
-<div id="concept-view" style="display: none;">
+<div id="concept-view" style="display:none">
 <div id="page-fade" class="concept-page"><div class="bar"><b>✂️ FADE FACTORY — Brooklyn</b><button onclick="backToAgency()">← Back to Agency</button></div>
 <section style="background:#0e0e0e;color:#fff;padding:56px 20px"><div class="wrap"><div style="font-size:12px;letter-spacing:.2em;opacity:.6">BARBERSHOP • BROOKLYN • EST. 2016</div><h1 style="font-family:Bebas Neue,sans-serif;font-size:clamp(80px,13vw,170px);line-height:.82">FADE<br><span style="color:#d6ff3f">FACTORY</span></h1><p style="color:#aaa;max-width:560px;line-height:1.6;margin-top:12px">Sharp fades. Clean lines. No waiting. Book in 20 seconds and walk in like you own the chair.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-lime" onclick="document.getElementById('fade-book').scrollIntoView({behavior:'smooth'})">Book a Cut →</button><button class="btn" style="background:#222;color:#fff" onclick="document.getElementById('fade-services').scrollIntoView({behavior:'smooth'})">View Services ↓</button></div></div></section>
-<div style="height:420px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&amp;q=80"></div>
-<section style="padding:56px 20px"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div><h2 style="font-size:42px;line-height:.95">Built for<br><em style="font-family:'Instrument Serif',serif;font-weight:400">regulars.</em></h2><p style="color:#666;line-height:1.7;margin-top:12px">Fade Factory isn't a salon that does fades on the side. It's a shop built around the fade — skin, taper, drop, burst. Every barber cuts 40+ fades a week.</p><ul style="margin:14px 0 0 18px;line-height:1.9;color:#333"><li>Walk-ins welcome, bookings skip the line</li><li>Hot towel + line-up on every Full Service</li><li>Free touch-up within 7 days</li></ul></div><div style="border-radius:20px;overflow:hidden;height:340px"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&amp;q=80"></div></div></section>
+<div style="height:420px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Barber giving a fade"></div>
+<section style="padding:56px 20px"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div><h2 style="font-size:42px;line-height:.95">Built for<br><em style="font-family:'Instrument Serif',serif;font-weight:400">regulars.</em></h2><p style="color:#666;line-height:1.7;margin-top:12px">Fade Factory isn't a salon that does fades on the side. It's a shop built around the fade — skin, taper, drop, burst. Every barber cuts 40+ fades a week.</p><ul style="margin:14px 0 0 18px;line-height:1.9;color:#333"><li>Walk-ins welcome, bookings skip the line</li><li>Hot towel + line-up on every Full Service</li><li>Free touch-up within 7 days</li></ul></div><div style="border-radius:20px;overflow:hidden;height:340px"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Barbershop interior"></div></div></section>
 <section id="fade-services" style="padding:20px 20px 56px"><div class="wrap"><h2 style="font-size:36px">Services &amp; Pricing</h2><p style="color:#666;margin:8px 0 16px">Tap a service to select it for booking.</p><div class="c-grid">
-<div class="c-card" onclick="fadeService(this,'Fade — $35')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&amp;q=80"></div><div class="pad"><h3>Skin Fade — $35</h3><p>45 min • Skin to blend, crisp line-up.</p><b>Most booked</b></div></div>
-<div class="c-card" onclick="fadeService(this,'Taper — $30')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&amp;q=80"></div><div class="pad"><h3>Taper Fade — $30</h3><p>40 min • Clean taper, natural finish.</p></div></div>
-<div class="c-card" onclick="fadeService(this,'Beard Trim — $20')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&amp;q=80"></div><div class="pad"><h3>Beard Trim — $20</h3><p>25 min • Shape, razor line, oils.</p></div></div>
-<div class="c-card" onclick="fadeService(this,'Full Service — $55')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&amp;q=80"></div><div class="pad"><h3>Full Service — $55</h3><p>70 min • Fade + beard + hot towel + wash.</p></div></div>
-<div class="c-card" onclick="fadeService(this,'Kids Cut — $28')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&amp;q=80"></div><div class="pad"><h3>Kids Cut — $28</h3><p>35 min • Under 12, patient barbers.</p></div></div>
-<div class="c-card" onclick="fadeService(this,'Design / Line — $45')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&amp;q=80"></div><div class="pad"><h3>Design / Line — $45</h3><p>50 min • Custom line, design, fade.</p></div></div>
+<div class="c-card" onclick="fadeService(this,'Fade — $35')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Skin fade haircut"></div><div class="pad"><h3>Skin Fade — $35</h3><p>45 min • Skin to blend, crisp line-up.</p><b>Most booked</b></div></div>
+<div class="c-card" onclick="fadeService(this,'Taper — $30')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Taper fade haircut"></div><div class="pad"><h3>Taper Fade — $30</h3><p>40 min • Clean taper, natural finish.</p></div></div>
+<div class="c-card" onclick="fadeService(this,'Beard Trim — $20')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Beard trim"></div><div class="pad"><h3>Beard Trim — $20</h3><p>25 min • Shape, razor line, oils.</p></div></div>
+<div class="c-card" onclick="fadeService(this,'Full Service — $55')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Full service barbershop"></div><div class="pad"><h3>Full Service — $55</h3><p>70 min • Fade + beard + hot towel + wash.</p></div></div>
+<div class="c-card" onclick="fadeService(this,'Kids Cut — $28')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Kids haircut"></div><div class="pad"><h3>Kids Cut — $28</h3><p>35 min • Under 12, patient barbers.</p></div></div>
+<div class="c-card" onclick="fadeService(this,'Design / Line — $45')"><div style="height:160px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Hair design and line-up"></div><div class="pad"><h3>Design / Line — $45</h3><p>50 min • Custom line, design, fade.</p></div></div>
 </div><div id="fadeOut" style="background:#fff7cc;padding:16px;border-radius:14px;font-weight:800;margin-top:16px">Selected: Fade — $35 • 45 min • Tap a card above to change</div></div></section>
-<section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Before / After — Drag it</h2><div class="before-after" style="margin-top:14px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&amp;q=80"><img class="after" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&amp;q=80"><div style="position:absolute;top:12px;left:12px;background:#000;color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800">BEFORE</div><div style="position:absolute;top:12px;right:12px;background:#d6ff3f;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900">AFTER</div></div><input type="range" class="range" min="0" max="100" value="50" oninput="document.querySelector('#page-fade .after').style.clipPath='inset(0 0 0 '+this.value+'%)'"><p style="color:#666;font-size:13px;margin-top:8px">Drag the slider. That's the difference a real fade makes.</p></div></section>
-<section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Meet the Barbers</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div style="height:220px"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&amp;q=80"></div><div class="pad"><h3>Marcus — Owner</h3><p>Skin fades • 12 yrs</p></div></div><div class="c-card"><div style="height:220px"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&amp;q=80"></div><div class="pad"><h3>Jay — Senior Barber</h3><p>Taper + beard • 8 yrs</p></div></div><div class="c-card"><div style="height:220px"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&amp;q=80"></div><div class="pad"><h3>Chris — Design</h3><p>Designs + lines • 6 yrs</p></div></div></div></div></section>
+<section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Before / After — Drag it</h2><div class="before-after" style="margin-top:14px"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Before haircut"><img class="after" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="After haircut"><div style="position:absolute;top:12px;left:12px;background:#000;color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800">BEFORE</div><div style="position:absolute;top:12px;right:12px;background:#d6ff3f;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900">AFTER</div></div><input type="range" class="range" min="0" max="100" value="50" oninput="document.querySelector('#page-fade .after').style.clipPath='inset(0 0 0 '+this.value+'%)'"><p style="color:#666;font-size:13px;margin-top:8px">Drag the slider. That's the difference a real fade makes.</p></div></section>
+<section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Meet the Barbers</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div style="height:220px"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Marcus barber"></div><div class="pad"><h3>Marcus — Owner</h3><p>Skin fades • 12 yrs</p></div></div><div class="c-card"><div style="height:220px"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Jay barber"></div><div class="pad"><h3>Jay — Senior Barber</h3><p>Taper + beard • 8 yrs</p></div></div><div class="c-card"><div style="height:220px"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Chris barber"></div><div class="pad"><h3>Chris — Design</h3><p>Designs + lines • 6 yrs</p></div></div></div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Reviews</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Best fade in Brooklyn. Booked online, sat in 5 minutes.”</p><b>— Darius</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Marcus got my line perfect. I don't go anywhere else now.”</p><b>— Andre</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Took my son for his first fade. Patient, clean, perfect.”</p><b>— Maya</b></div></div></div></div></section>
 <section id="fade-book" style="padding:0 20px 56px"><div class="wrap"><div style="background:#111;color:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px"><div><h2 style="font-size:32px">Book a Cut</h2><p style="color:#aaa;line-height:1.6;margin-top:8px">Mon–Sat 10am–8pm • Sun 11am–6pm<br>123 Flatbush Ave, Brooklyn</p></div><form onsubmit="event.preventDefault();alert('Booking saved! (Demo)')"><label style="font-size:11px;letter-spacing:.12em;opacity:.7">NAME</label><input class="input" required="" placeholder="Your name" style="margin:6px 0 12px"><label style="font-size:11px;letter-spacing:.12em;opacity:.7">DATE</label><input class="input" type="date" required="" style="margin:6px 0 12px"><button class="btn btn-lime" style="width:100%">Confirm Booking →</button></form></div></div></section>
 <div style="background:#0e0e0e;color:#fff;padding:22px;text-align:center;font-size:13px">Fade Factory • 123 Flatbush Ave, Brooklyn • <button onclick="backToAgency()" style="background:#d6ff3f;color:#000;padding:8px 12px;border-radius:999px;font-weight:800;margin-left:8px">← Back to Agency</button></div>
 </div>
-
-<!-- CASA -->
 <div id="page-casa" class="concept-page"><div class="bar"><b>🌮 CASA VERDE</b><button onclick="backToAgency()">← Back to Agency</button></div>
 <section style="background:#fff8ec;padding:56px 20px"><div class="wrap"><div style="font-size:12px;letter-spacing:.2em;color:#c2410c;font-weight:800">AUTHENTIC MEXICAN • NYC</div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(56px,10vw,120px);line-height:.9">Casa <em style="color:#0b5a34">Verde</em></h1><p style="font-size:22px;margin-top:10px">What are you <i>in the mood for?</i></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="chip active" onclick="filterMenu(this,'all')">All</button><button class="chip" onclick="filterMenu(this,'tacos')">Tacos</button><button class="chip" onclick="filterMenu(this,'bowls')">Bowls</button><button class="chip" onclick="filterMenu(this,'drinks')">Drinks</button><button class="chip" onclick="filterMenu(this,'dessert')">Dessert</button></div></div></section>
-<div style="height:380px"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1600&amp;q=80"></div>
+<div style="height:380px"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Tacos"></div>
 <section style="padding:56px 20px"><div class="wrap"><h2 style="font-size:36px">Full Menu</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px" id="menuGrid">
-<div class="c-card" data-cat="tacos"><div style="height:160px"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&amp;q=80"></div><div class="pad"><h3>Al Pastor Tacos — $13</h3><p>Pineapple, onion, cilantro, lime.</p></div></div>
-<div class="c-card" data-cat="tacos"><div style="height:160px"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&amp;q=80"></div><div class="pad"><h3>Baja Fish — $15</h3><p>Crispy fish, chipotle crema, slaw.</p></div></div>
-<div class="c-card" data-cat="tacos"><div style="height:160px"><img src="https://images.unsplash.com/photo-1613514215218-3a1a3c5e0a2e?w=800&amp;q=80"></div><div class="pad"><h3>Carne Asada — $14</h3><p>Grilled steak, onions, salsa verde.</p></div></div>
-<div class="c-card" data-cat="bowls"><div style="height:160px"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&amp;q=80"></div><div class="pad"><h3>Verde Bowl — $16</h3><p>Rice, beans, chicken, salsa verde.</p></div></div>
-<div class="c-card" data-cat="bowls"><div style="height:160px"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80"></div><div class="pad"><h3>Elote Corn — $9</h3><p>Mayo, cotija, chili, lime.</p></div></div>
-<div class="c-card" data-cat="bowls"><div style="height:160px"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c429b7d?w=800&amp;q=80"></div><div class="pad"><h3>Verde Salad — $12</h3><p>Greens, avocado, pepitas, lime dressing.</p></div></div>
-<div class="c-card" data-cat="drinks"><div style="height:160px"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800&amp;q=80"></div><div class="pad"><h3>Horchata — $5</h3><p>Creamy cinnamon rice drink.</p></div></div>
-<div class="c-card" data-cat="drinks"><div style="height:160px"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&amp;q=80"></div><div class="pad"><h3>Lime Margarita — $12</h3><p>Classic, on the rocks, salt.</p></div></div>
-<div class="c-card" data-cat="dessert"><div style="height:160px"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&amp;q=80"></div><div class="pad"><h3>Churros — $7</h3><p>Cinnamon sugar, chocolate dip.</p></div></div>
+<div class="c-card" data-cat="tacos"><div style="height:160px"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Al Pastor tacos"></div><div class="pad"><h3>Al Pastor Tacos — $13</h3><p>Pineapple, onion, cilantro, lime.</p></div></div>
+<div class="c-card" data-cat="tacos"><div style="height:160px"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Baja fish tacos"></div><div class="pad"><h3>Baja Fish — $15</h3><p>Crispy fish, chipotle crema, slaw.</p></div></div>
+<div class="c-card" data-cat="tacos"><div style="height:160px"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Carne Asada grilled meat"></div><div class="pad"><h3>Carne Asada — $14</h3><p>Grilled steak, onions, salsa verde.</p></div></div>
+<div class="c-card" data-cat="bowls"><div style="height:160px"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Verde rice bowl"></div><div class="pad"><h3>Verde Bowl — $16</h3><p>Rice, beans, chicken, salsa verde.</p></div></div>
+<div class="c-card" data-cat="bowls"><div style="height:160px"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Elote corn bowl"></div><div class="pad"><h3>Elote Corn — $9</h3><p>Mayo, cotija, chili, lime.</p></div></div>
+<div class="c-card" data-cat="bowls"><div style="height:160px"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c429b7d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Verde salad"></div><div class="pad"><h3>Verde Salad — $12</h3><p>Greens, avocado, pepitas, lime dressing.</p></div></div>
+<div class="c-card" data-cat="drinks"><div style="height:160px"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Horchata drink"></div><div class="pad"><h3>Horchata — $5</h3><p>Creamy cinnamon rice drink.</p></div></div>
+<div class="c-card" data-cat="drinks"><div style="height:160px"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Lime margarita"></div><div class="pad"><h3>Lime Margarita — $12</h3><p>Classic, on the rocks, salt.</p></div></div>
+<div class="c-card" data-cat="dessert"><div style="height:160px"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Churros dessert"></div><div class="pad"><h3>Churros — $7</h3><p>Cinnamon sugar, chocolate dip.</p></div></div>
 </div></div></section>
-<section style="padding:0 20px 56px"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div style="border-radius:20px;overflow:hidden;height:360px"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&amp;q=80"></div><div><h2 style="font-size:36px">Our Story</h2><p style="color:#666;line-height:1.7;margin-top:12px">Casa Verde started as a family taco truck in 2014. Abuela's recipes, tortillas pressed to order, salsa verde that people drive across town for.</p><div style="display:flex;gap:16px;margin-top:16px"><div><b style="font-size:28px">11 yrs</b><div style="color:#888;font-size:13px">Serving NYC</div></div><div><b style="font-size:28px">4.9 ★</b><div style="color:#888;font-size:13px">2,400+ reviews</div></div><div><b style="font-size:28px">100%</b><div style="color:#888;font-size:13px">Fresh daily</div></div></div></div></div></section>
+<section style="padding:0 20px 56px"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div style="border-radius:20px;overflow:hidden;height:360px"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Casa Verde dining room"></div><div><h2 style="font-size:36px">Our Story</h2><p style="color:#666;line-height:1.7;margin-top:12px">Casa Verde started as a family taco truck in 2014. Abuela's recipes, tortillas pressed to order, salsa verde that people drive across town for.</p><div style="display:flex;gap:16px;margin-top:16px"><div><b style="font-size:28px">11 yrs</b><div style="color:#888;font-size:13px">Serving NYC</div></div><div><b style="font-size:28px">4.9 ★</b><div style="color:#888;font-size:13px">2,400+ reviews</div></div><div><b style="font-size:28px">100%</b><div style="color:#888;font-size:13px">Fresh daily</div></div></div></div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Reviews</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Best tacos in the neighborhood.”</p><b>— Sofia</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Came for dinner, stayed for churros.”</p><b>— James</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Booked online in 30 seconds.”</p><b>— Priya</b></div></div></div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><div style="background:#0b5a34;color:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px"><div><h2 style="font-size:32px">Reserve a Table</h2><p style="color:#cbd5e1;line-height:1.6;margin-top:8px">Mon–Sun 11am–10pm • 456 Grand St, NYC</p></div><form onsubmit="event.preventDefault();alert('Table request sent! (Demo)')"><label style="font-size:11px;letter-spacing:.12em;opacity:.7">NAME</label><input class="input" required="" placeholder="Your name" style="margin:6px 0 12px"><label style="font-size:11px;letter-spacing:.12em;opacity:.7">PARTY SIZE</label><select class="input" style="margin:6px 0 12px"><option>2 people</option><option>4 people</option><option>5+ people</option></select><button class="btn" style="background:#fff;color:#111;width:100%">Reserve a Table →</button></form></div></div></section>
 <div style="background:#111;color:#fff;padding:22px;text-align:center;font-size:13px">Casa Verde • 456 Grand St, NYC • <button onclick="backToAgency()" style="background:#d6ff3f;color:#000;padding:8px 12px;border-radius:999px;font-weight:800;margin-left:8px">← Back to Agency</button></div>
 </div>
-
-<!-- STAR -->
 <div id="page-star" class="concept-page"><div class="bar"><b>🎬 STARLIGHT CINEMA</b><button onclick="backToAgency()">← Back to Agency</button></div>
 <section style="background:#12081f;color:#fff;padding:56px 20px"><div class="wrap"><div style="font-size:12px;letter-spacing:.2em;opacity:.6">NOW SHOWING • DOLBY • RECLINERS</div><h1 style="font-size:clamp(48px,8vw,96px);line-height:.9">Live where<br><em style="font-family:'Instrument Serif',serif;font-weight:400">the lights go down.</em></h1><p style="color:#bbb;max-width:520px;line-height:1.6;margin-top:10px">Recliner seats, real popcorn, no phone glare. Pick a film, pick your seats.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0"><button class="chip active" style="background:#fff;color:#000" onclick="moviePick(this,'Midnight in Brooklyn')">Midnight in Brooklyn</button><button class="chip" style="background:#222;color:#fff" onclick="moviePick(this,'The Last Block')">The Last Block</button><button class="chip" style="background:#222;color:#fff" onclick="moviePick(this,'Starlight Nights')">Starlight Nights</button></div><p id="movieOut" style="font-weight:700">Now showing: Midnight in Brooklyn • 7:30 PM • Seats selected: 0</p></div></section>
-<div style="height:380px"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600&amp;q=80"></div>
+<div style="height:380px"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Cinema auditorium"></div>
 <section style="padding:56px 20px"><div class="wrap"><h2 style="font-size:36px">Now Showing</h2><div class="c-grid" style="margin-top:16px">
-<div class="c-card"><div style="height:200px"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&amp;q=80"></div><div class="pad"><h3>Midnight in Brooklyn</h3><p>Drama • 2h 4m • PG-13</p></div></div>
-<div class="c-card"><div style="height:200px"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&amp;q=80"></div><div class="pad"><h3>The Last Block</h3><p>Action • 1h 58m • PG-13</p></div></div>
-<div class="c-card"><div style="height:200px"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=800&amp;q=80"></div><div class="pad"><h3>Starlight Nights</h3><p>Romance • 1h 52m • PG</p></div></div>
+<div class="c-card"><div style="height:200px"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Midnight in Brooklyn film"></div><div class="pad"><h3>Midnight in Brooklyn</h3><p>Drama • 2h 4m • PG-13</p></div></div>
+<div class="c-card"><div style="height:200px"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The Last Block film projector"></div><div class="pad"><h3>The Last Block</h3><p>Action • 1h 58m • PG-13</p></div></div>
+<div class="c-card"><div style="height:200px"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Starlight Nights film"></div><div class="pad"><h3>Starlight Nights</h3><p>Romance • 1h 52m • PG</p></div></div>
 </div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Pick Your Seats</h2><p style="color:#666;margin:8px 0">Seats start at 0. Tap to select. $14 per seat.</p><div style="background:#111;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:800;letter-spacing:.3em;margin-top:12px">SCREEN</div><div class="seat-grid" id="seatGrid" style="margin-top:16px"><div class="seat">1</div><div class="seat">2</div><div class="seat">3</div><div class="seat">4</div><div class="seat">5</div><div class="seat">6</div><div class="seat">7</div><div class="seat">8</div><div class="seat">9</div><div class="seat">10</div><div class="seat">11</div><div class="seat">12</div><div class="seat">13</div><div class="seat">14</div><div class="seat">15</div><div class="seat">16</div><div class="seat">17</div><div class="seat">18</div><div class="seat">19</div><div class="seat">20</div><div class="seat">21</div><div class="seat">22</div><div class="seat">23</div><div class="seat">24</div><div class="seat">25</div><div class="seat">26</div><div class="seat">27</div><div class="seat">28</div><div class="seat">29</div><div class="seat">30</div><div class="seat">31</div><div class="seat">32</div><div class="seat">33</div><div class="seat">34</div><div class="seat">35</div><div class="seat">36</div><div class="seat">37</div><div class="seat">38</div><div class="seat">39</div><div class="seat">40</div></div><div style="display:flex;gap:10px;align-items:center;margin-top:16px"><button class="btn" style="background:#e50914;color:#fff" onclick="alert('Seats reserved! Total: '+selectedSeats+' seats')">Reserve Seats →</button><span id="seatTotal" style="font-weight:800">0 seats • $0</span></div></div></section>
-<section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Concessions</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=800&amp;q=80"></div><div class="pad"><h3>Butter Popcorn — $7</h3><p>Warm, salty, refillable.</p></div></div><div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=800&amp;q=80"></div><div class="pad"><h3>Nachos — $9</h3><p>Cheese, jalapeños, salsa.</p></div></div><div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1553787499-6f9133860278?w=800&amp;q=80"></div><div class="pad"><h3>Soda + Candy — $6</h3><p>Large soda + your candy.</p></div></div></div></div></section>
+<section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Concessions</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Butter popcorn"></div><div class="pad"><h3>Butter Popcorn — $7</h3><p>Warm, salty, refillable.</p></div></div><div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Nachos and fries"></div><div class="pad"><h3>Nachos — $9</h3><p>Cheese, jalapeños, salsa.</p></div></div><div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Soda and candy"></div><div class="pad"><h3>Soda + Candy — $6</h3><p>Large soda + your candy.</p></div></div></div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Reviews</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Best seats in the city.”</p><b>— Lena</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Popcorn is actually good here.”</p><b>— Marcus</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Took my kids, no stress.”</p><b>— Priya</b></div></div></div></div></section>
 <div style="background:#111;color:#fff;padding:22px;text-align:center;font-size:13px">Starlight Cinema • 789 Cinema Row, NYC • <button onclick="backToAgency()" style="background:#d6ff3f;color:#000;padding:8px 12px;border-radius:999px;font-weight:800;margin-left:8px">← Back to Agency</button></div>
 </div>
-
-<!-- PAWS -->
-<div id="page-paws" class="concept-page active"><div class="bar"><b>🐾 PAWS &amp; CO.</b><button onclick="backToAgency()">← Back to Agency</button></div>
+<div id="page-paws" class="concept-page"><div class="bar"><b>🐾 PAWS &amp; CO.</b><button onclick="backToAgency()">← Back to Agency</button></div>
 <section style="background:linear-gradient(135deg,#fff1e6,#ffe8f0);padding:56px 20px"><div class="wrap"><div style="font-size:12px;letter-spacing:.2em;font-weight:800">GROOMING • NYC • EST. 2019</div><h1 style="font-size:clamp(48px,8vw,88px);line-height:.9">Happy dogs,<br><em style="font-family:'Instrument Serif',serif;font-weight:400">clean cuts.</em></h1><p style="color:#666;max-width:520px;line-height:1.6;margin-top:10px">Slide the size — price updates live. Book a groom in 60 seconds.</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="document.getElementById('paws-book').scrollIntoView({behavior:'smooth'})">Book Groom →</button><button class="btn btn-ghost" onclick="document.getElementById('paws-services').scrollIntoView({behavior:'smooth'})">View Services ↓</button></div></div></section>
-<div style="height:380px"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1600&amp;q=80"></div>
+<div style="height:380px"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Happy dog at grooming"></div>
 <section id="paws-services" style="padding:56px 20px"><div class="wrap"><h2 style="font-size:36px">Services</h2><div class="c-grid" style="margin-top:16px">
-<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&amp;q=80"></div><div class="pad"><h3>Bath + Brush</h3><p>Wash, dry, brush, nails.</p><b>From $45</b></div></div>
-<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&amp;q=80"></div><div class="pad"><h3>Full Groom</h3><p>Bath, cut, ears, nails, teeth wipe.</p><b>From $65</b></div></div>
-<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800&amp;q=80"></div><div class="pad"><h3>Nails + Ears</h3><p>Quick trim + clean. 20 min.</p><b>From $25</b></div></div>
-<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&amp;q=80"></div><div class="pad"><h3>De-shed Treatment</h3><p>Less hair at home.</p><b>From $55</b></div></div>
-<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800&amp;q=80"></div><div class="pad"><h3>Puppy First Groom</h3><p>Gentle intro, treats, patience.</p><b>From $40</b></div></div>
-<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=800&amp;q=80"></div><div class="pad"><h3>Senior Care</h3><p>Slow, soft, extra breaks.</p><b>From $50</b></div></div>
+<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Bath and brush dog"></div><div class="pad"><h3>Bath + Brush</h3><p>Wash, dry, brush, nails.</p><b>From $45</b></div></div>
+<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Full groom dog"></div><div class="pad"><h3>Full Groom</h3><p>Bath, cut, ears, nails, teeth wipe.</p><b>From $65</b></div></div>
+<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Nails and ears grooming"></div><div class="pad"><h3>Nails + Ears</h3><p>Quick trim + clean. 20 min.</p><b>From $25</b></div></div>
+<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="De-shed treatment dogs running"></div><div class="pad"><h3>De-shed Treatment</h3><p>Less hair at home.</p><b>From $55</b></div></div>
+<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Puppy first groom"></div><div class="pad"><h3>Puppy First Groom</h3><p>Gentle intro, treats, patience.</p><b>From $40</b></div></div>
+<div class="c-card"><div style="height:160px"><img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Senior dog care"></div><div class="pad"><h3>Senior Care</h3><p>Slow, soft, extra breaks.</p><b>From $50</b></div></div>
 </div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><div style="background:#fff7cc;border-radius:22px;padding:24px"><h2 style="font-size:28px">Price Calculator — Slide the Size</h2><label style="font-weight:800;font-size:13px;display:block;margin-top:14px">DOG SIZE — <span id="pawsSizeLabel">Medium</span></label><input type="range" class="range" min="1" max="3" value="2" oninput="pawsSlider(this.value)"><div style="display:flex;justify-content:space-between;font-size:12px;color:#666"><span>Small $45</span><span>Medium $65</span><span>Large $85</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0"><button class="chip active" onclick="pawsService(this,'Bath + Brush')">Bath + Brush</button><button class="chip" onclick="pawsService(this,'Full Groom')">Full Groom</button><button class="chip" onclick="pawsService(this,'Nails + Ears')">Nails + Ears</button></div><div id="pawsOut" style="background:#111;color:#fff;padding:16px;border-radius:14px;font-weight:800">Medium • Bath + Brush • $65 • ~60 min</div></div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">How It Works</h2><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px"><div class="c-card"><div class="pad"><b style="font-size:28px">01</b><h3 style="margin-top:8px">Book</h3><p>Pick size + service, pick a time.</p></div></div><div class="c-card"><div class="pad"><b style="font-size:28px">02</b><h3 style="margin-top:8px">Drop Off</h3><p>5-min check-in, we meet your pup.</p></div></div><div class="c-card"><div class="pad"><b style="font-size:28px">03</b><h3 style="margin-top:8px">Groom</h3><p>We text photo updates.</p></div></div><div class="c-card"><div class="pad"><b style="font-size:28px">04</b><h3 style="margin-top:8px">Pick Up</h3><p>Clean, happy, tired pup.</p></div></div></div></div></section>
 <section style="padding:0 20px 56px"><div class="wrap"><h2 style="font-size:36px">Reviews</h2><div class="c-grid" style="margin-top:16px"><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“My doodle actually loves going here.”</p><b>— Jess + Milo</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Booked in a minute, price was exactly what the slider said.”</p><b>— Carlos + Luna</b></div></div><div class="c-card"><div class="pad"><div>★★★★★</div><p style="margin-top:8px;line-height:1.6">“Senior dog, they were so gentle.”</p><b>— Anna + Biscuit</b></div></div></div></div></section>
 <section id="paws-book" style="padding:0 20px 56px"><div class="wrap"><div style="background:#111;color:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px"><div><h2 style="font-size:32px">Book a Groom</h2><p style="color:#aaa;line-height:1.6;margin-top:8px">Mon–Sat 9am–7pm • 321 Bark Ave, NYC</p></div><form onsubmit="event.preventDefault();alert('Groom request sent! (Demo)')"><label style="font-size:11px;letter-spacing:.12em;opacity:.7">YOUR NAME</label><input class="input" required="" placeholder="Your name" style="margin:6px 0 12px"><label style="font-size:11px;letter-spacing:.12em;opacity:.7">DOG'S NAME + BREED</label><input class="input" required="" placeholder="e.g. Milo — Goldendoodle" style="margin:6px 0 12px"><button class="btn btn-lime" style="width:100%">Book Groom →</button></form></div></div></section>
 <div style="background:#111;color:#fff;padding:22px;text-align:center;font-size:13px">Paws &amp; Co. • 321 Bark Ave, NYC • <button onclick="backToAgency()" style="background:#d6ff3f;color:#000;padding:8px 12px;border-radius:999px;font-weight:800;margin-left:8px">← Back to Agency</button></div>
-</div>
-</div>
-
+</div></div>
 <script>
+// IMAGE FALLBACK - if any image fails, swap to a verified one for that site so you never see a broken icon
+const FALLBACKS={
+ fade:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80",
+ casa:"https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1200&q=80",
+ star:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
+ paws:"https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1200&q=80",
+ generic:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80"
+};
+document.querySelectorAll('img').forEach(img=>{
+ img.addEventListener('error',()=>{
+  if(img.dataset.fbk) return; img.dataset.fbk='1';
+  let page=img.closest('.concept-page'); let key='generic';
+  if(page){ if(page.id.includes('fade')) key='fade'; else if(page.id.includes('casa')) key='casa'; else if(page.id.includes('star')) key='star'; else if(page.id.includes('paws')) key='paws'; }
+  else if(img.alt && img.alt.toLowerCase().includes('taco')) key='casa';
+  else if(img.alt && img.alt.toLowerCase().includes('dog')) key='paws';
+  else if(img.alt && img.alt.toLowerCase().includes('cinema')) key='star';
+  img.src=FALLBACKS[key];
+ });
+});
 let prog=0;let li=setInterval(()=>{prog+=18;document.getElementById('barFill').style.width=Math.min(prog,100)+'%';if(prog>=100){clearInterval(li);setTimeout(()=>document.getElementById('loader').classList.add('done'),300)}},180);
 let biz='Barbershop',vibe='Bold';
 function setBiz(b,v){biz=v;document.querySelectorAll('#bizOpts .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateLab()}
