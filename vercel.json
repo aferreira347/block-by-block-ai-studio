@@ -1,13 +1,13 @@
 {
-  "https://www.meta.ai/prompt/DCD55987-D63D-465D-A452-27D9A9AD3914": [
+  "redirects": [
     {
       "source": "/",
-      "destination": "PASTE YOUR SHARE LINK HERE",
+      "destination": "https://www.meta.ai/prompt/DCD55987-D63D-465D-A452-27D9A9AD3914",
       "permanent": false
     },
     {
       "source": "/:path*",
-      "destination": "PASTE YOUR SHARE LINK HERE",
+      "destination": "https://www.meta.ai/prompt/DCD55987-D63D-465D-A452-27D9A9AD3914",
       "permanent": false
     }
   ]
